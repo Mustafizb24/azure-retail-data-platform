@@ -1,0 +1,17 @@
+# Secrets: never upload
+.env
+.env.*
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Local Spark/Delta output
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Data files 
+*.csv
+phase4_mlops/data/

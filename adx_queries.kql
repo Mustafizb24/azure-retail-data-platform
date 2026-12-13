@@ -1,0 +1,43 @@
+
+// Ingestion check: record count is expected to be 9,000
+electronics
+| count
+
+//  Query 1 (Aggregation): p95 price and mean satisfaction by category
+electronics
+| where isnotnull( primary_metric) and isnotnull( secondary_metric)
+| summarize p95_price = percentile(primary_metric, 95),
+mean_satisfaction = avg(secondary_metric),
+products = count()
+by category
+| project category, products,
+p95_price_usd = round(p95_price, 2),
+mean_satisfaction_1to5 = round(mean_satisfaction, 2)
+| order by p95_price_usd desc
+
+// Query 2 (Search): has_any on generated summary_context, verified against ProductBrand
+electronics
+| where summary_context has_any ("Apple", "Samsung")
+|summarize matching_products = count(),
+avg_price_usd = round(avg(primary_metric), 2)
+by ProductBrand, category
+|order by ProductBrand asc, category asc 
+
+// Query 3 (Time series): daily volume by category on simulated event_timestamp
+electronics
+| summarize daily_products = count() by day = bin(event_timestamp, 1d), category
+| order by day asc 
+| render timechart with (
+    title= "Simulated daily product volume by category",
+    xtitle = "Day (Simulated event_timestamp)",
+    ytitle = "Products per day"
+)
+
+// Query 4 (Anomaly detection): daily volume spikes and dips per category
+electronics
+| make-series daily_products = count() default = 0 on event_timestamp step 1d by category
+| extend anomalies = series_decompose_anomalies(daily_products, 1.5)
+| render anomalychart with (
+    anomalycolumns = anomalies,
+    title = "Daily product volume - anomaly detection (synthetic dates)")
+
