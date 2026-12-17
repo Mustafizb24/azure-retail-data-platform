@@ -15,3 +15,6 @@ derby.log
 # Data files 
 *.csv
 phase4_mlops/data/
+
+.pytest_cache/
+.ruff_cache/

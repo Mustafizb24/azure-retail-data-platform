@@ -26,7 +26,6 @@ print("Rows:", df_dim_initial.count())
 df_dim_initial.limit(5).show()
 
 # Generating the change Batch
-from pyspark.sql.functions import col
 
 df_updates = df_silver.orderBy(col("product_id").cast("int")).limit(500) \
     .select("product_id", (col("scd_value") * 1.10).alias("scd_value"))
