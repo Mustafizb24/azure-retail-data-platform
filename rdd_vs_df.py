@@ -48,4 +48,4 @@ df_counts.orderBy("category", "ProductBrand").show(30)
 df_counts.explain(True)
 print(f"DataFrame time: {df_time:.3f} seconds")
 
-input("Open http://localhost:4040 for the Spark UI, then press Enter to finish")
+spark.stop()
