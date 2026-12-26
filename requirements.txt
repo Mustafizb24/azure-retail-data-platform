@@ -1,0 +1,13 @@
+azure-ai-contentsafety==1.0.0
+azure-cosmos==4.17.1
+azure-eventhub==5.15.1
+delta-spark==3.2.1
+openai==3.69.1
+pandas==3.1.2
+plotly==7.2.0
+pyspark==3.5.3
+pytest==9.2.0
+python-dotenv==1.2.4
+ruff==0.17.7
+scikit-learn==1.9.1
+streamlit==1.68.0
