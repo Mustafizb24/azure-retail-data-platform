@@ -62,4 +62,41 @@ scd_value = ProductPrice
 
 ## Artificially generated data (not from Kaggle)
 
-event_timestamp: 1 January 2026 + 1 hour per product, ordered
+event_timestamp: 1 January 2026 + 1 hour per product, ordered by ProductID
+
+summary_context: a sentence containing the product details (price, satisfaction, brand and category)
+
+SCD Type 2: 10% increase in price for the first 500 products
+
+Streaming data: generated from the Silver data using seed 2066721. Timestamps, latency and event type are all artificial.
+
+## Setup
+
+Requires Java 17 and Python 3.11
+
+```
+pip install -r requirements.txt
+```
+
+A .env file should also be created in the root containing the following keys (not uploaded to GitHub):
+
+AZURE_STORAGE_ACCOUNT, AZURE_STORAGE_KEY, event_hub_connection_string, event_hub_name, COSMOS_ENDPOINT, COSMOS_KEY, COSMOS_READ_KEY, AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_API_KEY, AZURE_OPENAI_DEPLOYMENT, CONTENT_SAFETY_ENDPOINT, CONTENT_SAFETY_KEY
+
+## Running it
+
+Run everything from the root folder, for example:
+
+```
+python phase1_lakehouse/bronze.py
+```
+
+Order: bronze, silver, gold, scd2, rdd_vs_df, producer, cosmos_upsert, partition_check, ru_benchmark, export_silver_csv, prep_split, rule_check, llm_inference, content_safety_check
+
+The producer needs Event Hubs, Stream Analytics and the function deployed first.
+
+Dashboard and tests:
+
+```
+streamlit run phase3_serving/app.py
+pytest tests -v
+```
