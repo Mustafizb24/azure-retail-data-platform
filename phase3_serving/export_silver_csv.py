@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path
+
+# Find the shared Spark setup in phase1_lakehouse
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "phase1_lakehouse"))
 from spark_session import get_spark, adls_path
 
 spark = get_spark("export-silver")

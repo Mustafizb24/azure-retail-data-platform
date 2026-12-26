@@ -7,6 +7,11 @@ from dotenv import load_dotenv
 from azure.eventhub import EventData
 from azure.eventhub.aio import EventHubProducerClient
 from azure.eventhub.exceptions import EventHubError
+import sys
+from pathlib import Path
+
+# Find the shared Spark setup in phase1_lakehouse
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "phase1_lakehouse"))
 from spark_session import get_spark, adls_path
 
 # Load the secrets from .env with account key 
