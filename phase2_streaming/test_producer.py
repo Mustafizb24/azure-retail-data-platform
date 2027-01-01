@@ -14,5 +14,5 @@ for event in events:
     print(event)
 
 # Checks
-print("All have 7 fiields", all(len(e) == 7 for e in events))
+print("All have 7 fields", all(len(e) == 7 for e in events))
 print("metric_value within -1 to 1:", all(-1 <=e["metric_value"] <= 1 for e in events))

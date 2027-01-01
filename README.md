@@ -1,18 +1,10 @@
 # Azure Retail Data Platform
 
-Coursework 2 for 6DATA006W Big Data Analytics.
-
-Student ID: w2066721 (last digit 1, so Track ODD - Consumer Electronics Sales)
-
-Video demo: TO ADD
-
-# Azure Retail Data Platform
-
 Coursework 2 for 6DATA006W Big Data Analytics
 
 Student ID: w2066721 (last digit 1, so Track ODD - Consumer Electronics Sales)
 
-Video demo: TO ADD
+Video demo: (https://youtu.be/kctoDun6ukY)
 
 ## Dataset
 
@@ -74,9 +66,9 @@ Streaming data: generated from the Silver data using seed 2066721. Timestamps, l
 
 Requires Java 17 and Python 3.11
 
-```
+
 pip install -r requirements.txt
-```
+
 
 A .env file should also be created in the root containing the following keys (not uploaded to GitHub):
 
@@ -86,9 +78,9 @@ AZURE_STORAGE_ACCOUNT, AZURE_STORAGE_KEY, event_hub_connection_string, event_hub
 
 Run everything from the root folder, for example:
 
-```
+
 python phase1_lakehouse/bronze.py
-```
+
 
 Order: bronze, silver, gold, scd2, rdd_vs_df, producer, cosmos_upsert, partition_check, ru_benchmark, export_silver_csv, prep_split, rule_check, llm_inference, content_safety_check
 
@@ -96,7 +88,6 @@ The producer needs Event Hubs, Stream Analytics and the function deployed first.
 
 Dashboard and tests:
 
-```
+
 streamlit run phase3_serving/app.py
 pytest tests -v
-```
