@@ -16,7 +16,7 @@ Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 
 Columns: ProductID, ProductCategory, ProductBrand, ProductPrice, CustomerAge, CustomerGender, PurchaseFrequency, CustomerSatisfaction, PurchaseIntent
 
-Using the following command downloads this and places the file into the raw folder in the bronze container within ADLS.
+The following command downloads the file into data/raw. It must then be uploaded to the raw folder in the bronze container within ADLS.
 
 kaggle datasets download -d rabieelkharoua/consumer-electronics-sales-dataset --unzip -p data/raw
 
