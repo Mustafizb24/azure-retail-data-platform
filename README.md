@@ -62,13 +62,21 @@ SCD Type 2: 10% increase in price for the first 500 products
 
 Streaming data: generated from the Silver data using seed 2066721. Timestamps, latency and event type are all artificial.
 
+## LLM used
+
+- Model: gpt-4.1-mini
+- Version: 2025-04-14
+- Deployment type: Global Standard
+- Region: Switzerland North
+- Platform: Microsoft Foundry
+
 ## Setup
 
 Requires Java 17 and Python 3.11
 
-
+```
 pip install -r requirements.txt
-
+```
 
 A .env file should also be created in the root containing the following keys (not uploaded to GitHub):
 
@@ -78,9 +86,9 @@ AZURE_STORAGE_ACCOUNT, AZURE_STORAGE_KEY, event_hub_connection_string, event_hub
 
 Run everything from the root folder, for example:
 
-
+```
 python phase1_lakehouse/bronze.py
-
+```
 
 Order: bronze, silver, gold, scd2, rdd_vs_df, producer, cosmos_upsert, partition_check, ru_benchmark, export_silver_csv, prep_split, rule_check, llm_inference, content_safety_check
 
@@ -88,6 +96,7 @@ The producer needs Event Hubs, Stream Analytics and the function deployed first.
 
 Dashboard and tests:
 
-
+```
 streamlit run phase3_serving/app.py
 pytest tests -v
+```
